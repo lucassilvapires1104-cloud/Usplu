@@ -1,0 +1,3 @@
+# If true, /us sair and the end of a match use the EssentialsX /spawn. If false (or if
+# EssentialsX Spawn is not installed), players go to the world spawn.
+use-essentials-spawn: true

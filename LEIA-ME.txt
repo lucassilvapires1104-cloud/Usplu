@@ -1,0 +1,50 @@
+UsPlugin - Paper 1.21.11 (Java 21)
+
+GERAR O .JAR SEM INSTALAR NADA (GitHub)
+1. Crie uma conta e um repositorio novo em github.com.
+2. Envie para o repositorio o CONTEUDO desta pasta (pom.xml, src, .github, ...), nao a pasta em si.
+   Se a pasta oculta .github nao subir, use "Add file > Create new file", digite
+   .github/workflows/build.yml e cole o conteudo do arquivo.
+3. Abra a aba "Actions", espere o job "Compilar plugin" ficar verde (1 a 2 minutos).
+4. Clique no job e baixe o arquivo "UsPlugin" em Artifacts. Dentro do zip esta o UsPlugin.jar.
+
+GERAR O .JAR NO SEU COMPUTADOR
+1. Instale o JDK 21 e o Maven.
+2. Dentro desta pasta, rode:  mvn clean package
+3. O plugin fica em  target/UsPlugin.jar
+4. Coloque o .jar na pasta plugins do servidor e reinicie.
+
+COMO FUNCIONA UMA PARTIDA
+1. Um jogador usa /us abrir e escolhe o kit no menu. O servidor inteiro recebe no chat o aviso
+   "<nome> abriu uma party com o kit X" com um botao clicavel para entrar.
+2. Os outros jogadores clicam no aviso (ou usam /us entrar <nome>) para entrar na party.
+3. O dono da party usa /us iniciar (minimo 2 jogadores): todos sao teleportados para uma arena livre
+   sorteada, divididos em time AZUL e time VERMELHO (nick colorido durante a partida), e recebem o kit.
+4. Quem quiser assistir usa /us espectar [jogador] e entra na partida em modo espectador.
+5. Quando todos de um time morrem, o outro time vence e, apos 5 segundos, todos (jogadores e
+   espectadores) voltam para o spawn do EssentialsX.
+
+Durante a partida o inventario de cada jogador e guardado (arquivo saved-inventories.yml) e devolvido
+quando ele volta ao spawn. Jogadores do mesmo time nao se machucam.
+
+COMANDOS (jogadores, permissao us.use, padrao: todos)
+/us abrir              - abre uma party publica e escolhe o kit
+/us entrar [jogador]   - entra em uma party aberta
+/us iniciar            - o dono da party inicia a partida
+/us espectar [jogador] - espectar uma partida em andamento
+/us sair               - sai da party, da partida ou do modo espectador e volta ao spawn
+                         (se o dono sair antes de iniciar, a party e fechada)
+/us kits               - lista os kits
+
+COMANDOS (administradores, permissao us.admin, padrao: OPs)
+/us createkit <nome>   - cria (ou atualiza) um kit com o conteudo do seu inventario
+/ua create <nome>      - cria uma arena (nome sem espacos)
+/ua set <nome> 1       - define o ponto do time AZUL onde voce esta
+/ua set <nome> 2       - define o ponto do time VERMELHO onde voce esta
+/ua list               - lista as arenas e o que falta definir
+/ua delete <nome>      - apaga uma arena
+
+REQUISITO PARA O SPAWN: EssentialsX + EssentialsXSpawn instalados, com /setspawn definido.
+Sem o EssentialsXSpawn, o plugin usa o spawn padrao do mundo.
+
+ARQUIVOS DE DADOS: kits.yml, team-arenas.yml e saved-inventories.yml (na pasta do plugin).

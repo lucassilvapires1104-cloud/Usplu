@@ -1,0 +1,20 @@
+name: UsPlugin
+version: ${project.version}
+main: br.us.plugin.UsPlugin
+api-version: '1.21'
+softdepend: [Essentials, EssentialsSpawn]
+description: /us plugin - public parties, kits, arenas and team matches
+commands:
+  us:
+    description: Main plugin command
+    usage: /us <abrir|entrar|iniciar|espectar|sair|kits|createkit>
+  ua:
+    description: Creates and configures arenas (team spawn points)
+    usage: /ua <create|set|list|delete>
+permissions:
+  us.use:
+    description: Allows /us abrir, entrar, iniciar, espectar, sair and kits
+    default: true
+  us.admin:
+    description: Allows /ua and /us createkit
+    default: op
